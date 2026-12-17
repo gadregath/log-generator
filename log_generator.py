@@ -1,5 +1,6 @@
 import logging
 import random
+import sys
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +18,17 @@ log_messages = {
     logger.critical: "System failure"
 }
 
-log_type, log_message = random.choice(list(log_messages.items()))
+try:
+    log_number = int(input("How many logs do you want to generate? "))
+except ValueError:
+    print("The logs number must be an integer")
+    sys.exit(1)
 
-log_type(log_message)
+if log_number <= 0:
+    print("The logs number must be bigger than 0")
+    sys.exit(1)
+    
+log_entries = list(log_messages.items())
+for _ in range(log_number):
+    log_type, log_message = random.choice(log_entries)
+    log_type(log_message)
